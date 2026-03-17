@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивное свадебное приглашение</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .invitation-container {
+            width: 600px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .invitation-preview {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 2px solid #f1f1f1;
+            border-radius: 10px;
+            background-color: #fafafa;
+        }
+
+        .invitation-preview img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .invitation-preview h1,
+        .invitation-preview h2 {
+            font-size: 2em;
+            margin: 10px 0;
+            font-weight: normal;
+        }
+
+        .invitation-preview p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 1em;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #ff7b7b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff4a4a;
+        }
+
+        label {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .output-message {
+            color: green;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-container">
+        <div class="invitation-preview">
+            <img id="invitation-image" src="https://via.placeholder.com/600x300" alt="Wedding Image">
+            <h1 id="bride-groom-names">Имя 1 & Имя 2</h1>
+            <h2 id="wedding-date">Дата свадьбы: 25 августа 2026</h2>
+            <p id="wedding-location">Место: Природный парк, Москва</p>
+        </div>
+
+        <div>
+            <label for="image-url">Введите URL основного фото:</label>
+            <input type="url" id="image-url" placeholder="https://your-image-url.com" onchange="updateImage()">
+        </div>
+
+        <div>
+            <label for="bride-groom">Введите имена молодоженов:</label>
+            <input type="text" id="bride-groom" placeholder="Имя 1 & Имя 2" onchange="updateNames()">
+        </div>
+
+        <div>
+            <label for="wedding-date-input">Введите дату свадьбы:</label>
+            <input type="text" id="wedding-date-input" placeholder="25 августа 2026" onchange="updateDate()">
+        </div>
+
+        <div>
+            <label for="wedding-location-input">Введите место проведения:</label>
+            <input type="text" id="wedding-location-input" placeholder="Природный парк, Москва" onchange="updateLocation()">
+        </div>
+
+        <button onclick="copyInvitationLink()">Получить ссылку на приглашение</button>
+        <p id="link-message" class="output-message"></p>
+    </div>
+
+    <script>
+        function updateImage() {
+            const imageUrl = document.getElementById('image-url').value;
+            document.getElementById('invitation-image').src = imageUrl || 'https://via.placeholder.com/600x300';
+        }
+
+        function updateNames() {
+            const names = document.getElementById('bride-groom').value;
+            document.getElementById('bride-groom-names').textContent = names || 'Имя 1 & Имя 2';
+        }
+
+        function updateDate() {
+            const date = document.getElementById('wedding-date-input').value;
+            document.getElementById('wedding-date').textContent = 'Дата свадьбы: ' + (date || '25 августа 2026');
+        }
+
+        function updateLocation() {
+            const location = document.getElementById('wedding-location-input').value;
+            document.getElementById('wedding-location').textContent = 'Место: ' + (location || 'Природный парк, Москва');
+        }
+
+        function copyInvitationLink() {
+            const currentUrl = window.location.href;
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                document.getElementById('link-message').textContent = 'Ссылка скопирована! Вы можете использовать её для доступа к приглашению.';
+            }).catch(() => {
+                document.getElementById('link-message').textContent = 'Не удалось скопировать ссылку.';
+            });
+        }
+    </script>
+</body>
+</html>
